@@ -1,0 +1,291 @@
+:root {
+    /* Color Palette - Light Mode */
+    --bg-main: #ffffff;
+    --bg-secondary: #f8fafc;
+
+    --accent-primary: #6366f1;
+    /* Indigo */
+    --accent-secondary: #a855f7;
+    /* Purple */
+
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+
+    /* Glassmorphism - Light Mode */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --glass-blur: 16px;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    --gradient-whatsapp: linear-gradient(135deg, #059669, #34d399);
+
+    /* Shadows - Light Mode */
+    --shadow-soft: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+    --shadow-card: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --radius-full: 9999px;
+    --radius-lg: 1rem;
+}
+
+/* Base Styles and Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: var(--spacing-lg);
+}
+
+/* Background update for light mode */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, #f1f5f9 0%, #ffffff 100%);
+}
+
+.animated-bg::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 20%);
+    animation: rotate 40s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 500px;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Card */
+.main-card {
+    width: 100%;
+    padding: var(--spacing-lg);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    box-shadow: var(--shadow-card);
+    animation: cardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Profile Section */
+.profile {
+    text-align: center;
+    width: 100%;
+}
+
+.logo-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto var(--spacing-lg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.brand-logo {
+    width: 100%;
+    height: auto;
+    max-height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.05));
+    animation: logoFadeIn 1s ease-out;
+}
+
+@keyframes logoFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-main);
+}
+
+.profile-bio {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 320px;
+    line-height: 1.6;
+    margin: 0 auto;
+}
+
+/* links */
+.links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: 1.2rem;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 1.25rem;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.link-card:hover {
+    transform: translateY(-2px);
+    background: var(--bg-secondary);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-soft);
+}
+
+.icon-box {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    font-size: 1.4rem;
+    color: #ffffff;
+    transition: transform 0.3s;
+}
+
+.link-card:hover .icon-box {
+    transform: scale(1.1);
+}
+
+.instagram .icon-box {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.whatsapp .icon-box {
+    background: var(--gradient-whatsapp);
+}
+
+.site .icon-box {
+    background: var(--gradient-hero);
+}
+
+.link-text {
+    flex: 1;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.arrow {
+    font-size: 0.7rem;
+    opacity: 0.2;
+    transition: all 0.3s;
+}
+
+.link-card:hover .arrow {
+    transform: translateX(3px);
+    opacity: 0.6;
+}
+
+/* Footer */
+.footer {
+    padding-top: var(--spacing-sm);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.footer a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer a:hover {
+    color: var(--accent-primary);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+    body {
+        padding: var(--spacing-md);
+    }
+
+    .main-card {
+        padding: var(--spacing-md);
+        border-radius: 2rem;
+    }
+
+    .profile-bio {
+        font-size: 0.95rem;
+    }
+
+    .link-text {
+        font-size: 1rem;
+    }
+}
